@@ -1,5 +1,6 @@
 import React from 'react';
 import { Sparkles, GraduationCap, Shield, Youtube, BookOpen, Upload, User } from 'lucide-react';
+import { GEM_TOOLS } from '../data/gems';
 
 interface HeaderProps {
   onOpenLegal: (tab: 'privacy' | 'terms' | 'disclaimer' | 'about' | 'contact') => void;
@@ -34,19 +35,19 @@ export const Header: React.FC<HeaderProps> = ({ onOpenLegal }) => {
             <Upload className="w-3.5 h-3.5 text-amber-600" />
             <span>معالجة المحاضرات</span>
           </a>
-          <a href="#gems" className="hover:text-[#1F1C18] transition-colors flex items-center gap-1.5">
+          <a href="#gems" className="hover:text-[#1F1C18] transition-colors flex items-center gap-1.5 whitespace-nowrap shrink-0">
             <Sparkles className="w-3.5 h-3.5 text-[#A28148]" />
-            <span>AI Gems</span>
+            <span>Gemini Skills</span>
           </a>
-          <a href="#articles" className="hover:text-[#1F1C18] transition-colors flex items-center gap-1.5">
+          <a href="#articles" className="hover:text-[#1F1C18] transition-colors flex items-center gap-1.5 whitespace-nowrap shrink-0">
             <BookOpen className="w-3.5 h-3.5 text-[#A28148]" />
             <span>المقالات</span>
           </a>
-          <a href="#videos" className="hover:text-[#1F1C18] transition-colors flex items-center gap-1.5">
+          <a href="#videos" className="hover:text-[#1F1C18] transition-colors flex items-center gap-1.5 whitespace-nowrap shrink-0">
             <Youtube className="w-3.5 h-3.5 text-[#DC2626]" />
             <span>الفيديوهات</span>
           </a>
-          <a href="#course" className="hover:text-[#1F1C18] transition-colors flex items-center gap-1.5">
+          <a href="#course" className="hover:text-[#1F1C18] transition-colors flex items-center gap-1.5 whitespace-nowrap shrink-0">
             <GraduationCap className="w-3.5 h-3.5 text-[#A28148]" />
             <span>MEDstudy OS</span>
           </a>
@@ -56,7 +57,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenLegal }) => {
               e.preventDefault();
               onOpenLegal('about');
             }}
-            className="hover:text-[#1F1C18] transition-colors flex items-center gap-1 text-xs text-[#8A7F70] cursor-pointer"
+            className="hover:text-[#1F1C18] transition-colors flex items-center gap-1 text-xs text-[#8A7F70] cursor-pointer whitespace-nowrap shrink-0"
           >
             <User className="w-3.5 h-3.5" />
             <span>من نحن</span>
@@ -67,21 +68,21 @@ export const Header: React.FC<HeaderProps> = ({ onOpenLegal }) => {
               e.preventDefault();
               onOpenLegal('privacy');
             }}
-            className="hover:text-[#1F1C18] transition-colors flex items-center gap-1 text-xs text-[#8A7F70] cursor-pointer"
+            className="hover:text-[#1F1C18] transition-colors flex items-center gap-1 text-xs text-[#8A7F70] cursor-pointer whitespace-nowrap shrink-0"
           >
             <Shield className="w-3.5 h-3.5" />
             <span>الخصوصية</span>
           </a>
         </nav>
 
-        {/* Action Button - Direct Gem Explorer */}
+        {/* Action Button - Direct Skills Explorer */}
         <div className="flex items-center gap-2.5">
           <a
             href="#gems"
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-lg bg-[#2D2A26] text-[#FAF7F2] hover:bg-[#1A1816] transition-colors shadow-xs"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-lg bg-[#2D2A26] text-[#FAF7F2] hover:bg-[#1A1816] transition-colors shadow-xs whitespace-nowrap shrink-0"
           >
             <Sparkles className="w-3.5 h-3.5 text-[#E6C994]" />
-            <span>استكشف 7 Gems</span>
+            <span>استكشف {GEM_TOOLS.length} Skills</span>
           </a>
         </div>
       </div>

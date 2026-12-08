@@ -9,12 +9,18 @@ export interface GemTool {
   arabicRole: string;
   url: string;
   hoverColor: HoverTheme;
-  category: 'Comprehension' | 'Notes' | 'Visuals' | 'Video' | 'Clinical' | 'Data';
+  category: 'Comprehension' | 'Notes' | 'Visuals' | 'Video' | 'Clinical' | 'Data' | 'Exam' | 'Articles' | 'Memory';
   badge: string;
   features: string[];
   arabicOverview: string;
   arabicBreakdown?: string[];
   whenToUse: string[];
+  skillSlug: string;
+  skillTitle: string;
+  skillDescription: string;
+  skillInstructions: string;
+  skillQuickCommand: string;
+  locked?: boolean;
 }
 
 export interface CourseFeedback {

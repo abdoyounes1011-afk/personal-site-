@@ -1,8 +1,40 @@
-import * as pdfjsLib from 'pdfjs-dist';
-import workerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
+let pdfjsModulePromise: Promise<typeof import('pdfjs-dist/legacy/build/pdf.mjs')> | null = null;
 
-// Use local worker bundled by Vite (no external CDN dependency)
-pdfjsLib.GlobalWorkerOptions.workerSrc = workerUrl || '/pdf.worker.min.mjs';
+function ensurePdfJsRuntimeShims(): void {
+  const g = globalThis as unknown as {
+    Iterator?: { prototype?: Record<string, unknown> };
+  };
+
+  if (typeof g.Iterator === 'undefined') {
+    const IteratorPolyfill = function Iterator() {};
+    IteratorPolyfill.prototype = {
+      join(this: Iterable<unknown>, separator?: string) {
+        return [...this].join(separator);
+      },
+    };
+    g.Iterator = IteratorPolyfill as unknown as typeof g.Iterator;
+  } else if (g.Iterator.prototype && typeof g.Iterator.prototype.join !== 'function') {
+    g.Iterator.prototype.join = function join(this: Iterable<unknown>, separator?: string) {
+      return [...this].join(separator);
+    };
+  }
+}
+
+async function getPdfJs() {
+  if (!pdfjsModulePromise) {
+    pdfjsModulePromise = (async () => {
+      ensurePdfJsRuntimeShims();
+      const [pdfjsLib, workerModule] = await Promise.all([
+        import('pdfjs-dist/legacy/build/pdf.mjs'),
+        import('pdfjs-dist/legacy/build/pdf.worker.min.mjs?url'),
+      ]);
+      // Use local legacy worker bundled by Vite (with full ES polyfills and no external CDN dependency)
+      pdfjsLib.GlobalWorkerOptions.workerSrc = workerModule.default || '/pdf.worker.min.mjs';
+      return pdfjsLib;
+    })();
+  }
+  return pdfjsModulePromise;
+}
 
 export async function extractTextFromFile(
   file: File,
@@ -12,8 +44,8 @@ export async function extractTextFromFile(
 
   if (fileName.endsWith('.pdf') || file.type === 'application/pdf') {
     onProgress?.(10, 'جاري تهيئة قراءة ملف الـ PDF...');
-    const arrayBuffer = await file.arrayBuffer();
-    
+    const [pdfjsLib, arrayBuffer] = await Promise.all([getPdfJs(), file.arrayBuffer()]);
+
     onProgress?.(25, 'جاري فحص صفحات المحاضرة...');
     const loadingTask = pdfjsLib.getDocument({ data: arrayBuffer });
     const pdf = await loadingTask.promise;
@@ -23,14 +55,14 @@ export async function extractTextFromFile(
     for (let i = 1; i <= totalPages; i++) {
       const currentPercent = 25 + Math.round((i / totalPages) * 35);
       onProgress?.(currentPercent, `جاري استخراج النصوص من صفحة ${i} من إجمالي ${totalPages}...`);
-      
+
       const page = await pdf.getPage(i);
       const content = await page.getTextContent();
       const pageText = content.items
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         .map((item: any) => ('str' in item ? item.str : ''))
         .join(' ');
-      
+
       if (pageText.trim()) {
         textBlocks.push(`=== [صفحة ${i}] ===\n${pageText}`);
       }
