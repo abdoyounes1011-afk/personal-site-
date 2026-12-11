@@ -123,8 +123,8 @@ export const CourseSection: React.FC = () => {
                 "{item.text}"
               </p>
 
-              <div className="flex items-center justify-between pt-3 border-t border-[#EFE6D7] text-xs">
-                <span className="font-medium text-[#756958]">{item.author}</span>
+              <div className="flex items-center justify-between pt-3 border-t border-[#EFE6D7] text-xs font-cairo" dir="rtl">
+                <span className="font-semibold text-[#5C5040]">{item.author}</span>
                 <span className="text-[11px] text-[#938675]">{item.title}</span>
               </div>
             </div>

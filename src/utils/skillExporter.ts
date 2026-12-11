@@ -170,6 +170,7 @@ export function downloadSkillZipPackage(tool: GemTool): void {
  */
 export function downloadAllSkillsBundle(tools: GemTool[]): void {
   const freeTools = tools.filter((tool) => !tool.locked);
+  const paidTools = tools.filter((tool) => tool.locked);
   const entries: ZipEntryInput[] = freeTools.map((tool, idx) => ({
     path: `${idx + 1}-${tool.skillSlug}/SKILL.md`,
     content: buildSkillMarkdown(tool),
@@ -194,7 +195,7 @@ export function downloadAllSkillsBundle(tools: GemTool[]): void {
 المهارات المجانية المتضمنة في هذه الحزمة:
 ${freeTools.map((t, i) => `${i + 1}. ${t.skillTitle} (@${t.skillSlug}) — ${t.arabicRole}`).join('\n')}
 
-ملاحظة: المهارات المدفوعة (High-Yield Notes / تجميع أرقام المحاضرة) متاحة عبر التواصل معنا على واتساب من خلال الموقع.
+${paidTools.length > 0 ? `ملاحظة: المهارات المدفوعة (${paidTools.map((t) => t.arabicName || t.name).join(' / ')}) متاحة عبر التواصل معنا على واتساب من خلال الموقع.` : ''}
 `,
   });
 

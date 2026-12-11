@@ -9,7 +9,7 @@ export interface GemTool {
   arabicRole: string;
   url: string;
   hoverColor: HoverTheme;
-  category: 'Comprehension' | 'Notes' | 'Visuals' | 'Video' | 'Clinical' | 'Data' | 'Exam' | 'Articles' | 'Memory';
+  category: 'Comprehension' | 'Notes' | 'Visuals' | 'Video' | 'Clinical' | 'Data' | 'Exam' | 'Articles' | 'Memory' | 'Slides';
   badge: string;
   features: string[];
   arabicOverview: string;

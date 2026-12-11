@@ -32,5 +32,29 @@ export const COURSE_FEEDBACK: CourseFeedback[] = [
     text: 'الكورس نقلة نوعية في تجهيز تسكيمات المحاضرات واستخراج أسئلة الفاينال في دقائق معدودة، وفر عليا وقت ومجهود كبير جداً.',
     avatarBg: 'bg-[#ECDDC7]',
     rating: 5
+  },
+  {
+    id: 'review-5',
+    author: 'شيماء ص.',
+    title: 'قبل 10 أيام',
+    text: 'متحمسه جدا للكورس خاصة بعد ما عرفت محتواياته',
+    avatarBg: 'bg-[#E8DCC4]',
+    rating: 5
+  },
+  {
+    id: 'review-6',
+    author: 'نهال م.',
+    title: 'قبل شهر واحد',
+    text: 'ما شاء الله الكورس مفيد جدا بالتوفيق',
+    avatarBg: 'bg-[#DFD3BE]',
+    rating: 5
+  },
+  {
+    id: 'review-7',
+    author: 'هدير ي.',
+    title: 'قبل شهر واحد',
+    text: 'تحياتي على سلاسة الشرح محتوى متعوب عليه فعلا',
+    avatarBg: 'bg-[#E3D7C5]',
+    rating: 5
   }
 ];
